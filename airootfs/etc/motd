@@ -1,0 +1,6 @@
+Welcome to OutpostOS (offline survival live session).
+
+Live user: liam / password: 620121 (passwordless sudo)
+Wallpaper: open "Set Wallpaper" or: outpost-set-wallpaper /path/to/image.png
+Wi-Fi: top panel network icon, or open "Connect to Wi-Fi".
+This is an Arch-based live environment. To install permanently, run: archinstall

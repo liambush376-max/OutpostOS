@@ -1,0 +1,120 @@
+# OutpostOS — lean packages on top of the archiso releng base list.
+# Kept small: dark XFCE desktop + offline survival tools (no Steam/games stack).
+
+# XFCE desktop (lighter than GNOME)
+lightdm
+lightdm-gtk-greeter
+lightdm-gtk-greeter-settings
+xfce4
+xfce4-goodies
+xfce4-terminal
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+thunar
+thunar-archive-plugin
+thunar-volman
+mousepad
+ristretto
+catfish
+tumbler
+gvfs
+gvfs-mtp
+gvfs-smb
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-desktop-portal-gtk
+network-manager-applet
+pavucontrol
+zenity
+
+# Dark look
+arc-gtk-theme
+papirus-icon-theme
+ttf-roboto
+noto-fonts
+noto-fonts-emoji
+noto-fonts-cjk
+
+# X11 + VM guest tools
+xorg-server
+xorg-xinit
+virtualbox-guest-utils
+qemu-guest-agent
+open-vm-tools
+spice-vdagent
+
+# Networking
+networkmanager
+nm-connection-editor
+networkmanager-openvpn
+wpa_supplicant
+wireless_tools
+iw
+
+# Audio
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+
+# Offline / survival toolkit
+firefox
+libreoffice-fresh
+marble
+keepassxc
+gparted
+timeshift
+cryptsetup
+atril
+vlc
+mpv
+rsync
+syncthing
+clamav
+file-roller
+p7zip
+unzip
+zip
+pdfarranger
+drawing
+
+# Media codecs
+gst-libav
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+ffmpeg
+imagemagick
+
+# Bluetooth
+bluez
+bluez-utils
+
+# Firewall
+ufw
+gufw
+
+# Windows / removable media interop
+ntfs-3g
+exfatprogs
+smbclient
+udisks2
+
+# Performance
+zram-generator
+
+# Terminal / diagnostics
+bash
+bash-completion
+fastfetch
+btop
+htop
+inxi
+git
+neovim
+nano
+curl
+wget
+tree
+jq
+shellcheck

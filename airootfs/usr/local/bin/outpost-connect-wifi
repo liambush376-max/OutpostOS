@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Simple Wi-Fi helper for the OutpostOS live session.
+set -euo pipefail
+
+if ! command -v nmcli >/dev/null 2>&1; then
+  echo "nmcli not found." >&2
+  exit 1
+fi
+
+notify() {
+  if command -v zenity >/dev/null 2>&1; then
+    zenity --info --title="OutpostOS Wi-Fi" --text="$1" --width=360 || true
+  else
+    echo "$1"
+  fi
+}
+
+if command -v zenity >/dev/null 2>&1; then
+  ACTION=$(zenity --list --radiolist \
+    --title="OutpostOS Wi-Fi" \
+    --text="Choose an action" \
+    --column="" --column="Action" \
+    TRUE "Scan & connect" \
+    FALSE "Turn Wi-Fi on" \
+    FALSE "Turn Wi-Fi off" \
+    --width=360 --height=240) || exit 0
+else
+  ACTION="Scan & connect"
+fi
+
+case "$ACTION" in
+  "Turn Wi-Fi on")
+    nmcli radio wifi on
+    notify "Wi-Fi enabled."
+    ;;
+  "Turn Wi-Fi off")
+    nmcli radio wifi off
+    notify "Wi-Fi disabled."
+    ;;
+  *)
+    nmcli radio wifi on
+    mapfile -t nets < <(nmcli -t -f SSID,SIGNAL,SECURITY device wifi list --rescan yes \
+      | awk -F: 'NF && $1 != "" {print $1 "|" $2 "%|" $3}' | sort -t'|' -k2 -nr | head -30)
+    if ((${#nets[@]} == 0)); then
+      notify "No networks found."
+      exit 0
+    fi
+    CHOICE=$(printf '%s\n' "${nets[@]}" | zenity --list \
+      --title="Select network" \
+      --column="SSID|Signal|Security" \
+      --width=480 --height=400) || exit 0
+    SSID="${CHOICE%%|*}"
+    PASS=$(zenity --password --title="Wi-Fi password for $SSID" --text="Leave empty for open networks.") || exit 0
+    if [[ -n "$PASS" ]]; then
+      nmcli device wifi connect "$SSID" password "$PASS"
+    else
+      nmcli device wifi connect "$SSID"
+    fi
+    notify "Connected to $SSID."
+    ;;
+esac

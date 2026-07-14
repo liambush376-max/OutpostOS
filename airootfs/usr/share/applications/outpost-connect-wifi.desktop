@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Connect to Wi-Fi
+Comment=Scan and connect to a wireless network
+Exec=outpost-connect-wifi
+Icon=network-wireless
+Terminal=false
+Type=Application
+Categories=Network;Settings;

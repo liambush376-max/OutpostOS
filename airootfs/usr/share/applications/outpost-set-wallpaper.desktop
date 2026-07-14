@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Set Wallpaper
+Comment=Choose a custom OutpostOS wallpaper
+Exec=outpost-set-wallpaper
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;

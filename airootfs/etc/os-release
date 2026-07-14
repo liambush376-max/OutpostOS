@@ -1,0 +1,8 @@
+NAME="OutpostOS"
+PRETTY_NAME="OutpostOS (rolling)"
+ID=outpostos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;45;212;191"
+HOME_URL="https://archlinux.org/"
+LOGO=archlinux-logo

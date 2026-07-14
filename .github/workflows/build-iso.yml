@@ -1,0 +1,45 @@
+name: Build OutpostOS ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-iso
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /usr/local/.ghcup /usr/local/share/powershell /usr/local/share/chromium \
+            /opt/hostedtoolcache /usr/share/swift /opt/microsoft /opt/az \
+            /usr/share/miniconda /usr/local/share/boost /usr/local/graalvm \
+            /usr/local/lib/node_modules /usr/local/share/edge_driver \
+            /usr/local/julia* /usr/local/aws-cli /opt/google /usr/share/kotlin \
+            /usr/local/share/sbt /usr/share/gradle /usr/local/lib/heroku
+          sudo docker system prune -af || true
+          df -h /
+
+      - name: Build ISO in Arch container
+        timeout-minutes: 360
+        run: |
+          docker run --rm --privileged \
+            -v "$PWD":/repo \
+            -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
+            archlinux:latest \
+            bash -lc 'pacman-key --init && pacman-key --populate archlinux && bash /repo/build.sh'
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: outpostos-iso
+          path: out/*.iso
+          compression-level: 0
+          if-no-files-found: error

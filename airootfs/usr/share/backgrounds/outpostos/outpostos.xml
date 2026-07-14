@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Outpost Pattern</name>
+    <filename>/usr/share/backgrounds/outpostos/outpost-pattern.png</filename>
+    <options>zoom</options>
+    <pcolor>#0b0f14</pcolor>
+    <scolor>#0b0f14</scolor>
+  </wallpaper>
+</wallpapers>

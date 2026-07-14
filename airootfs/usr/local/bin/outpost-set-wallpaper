@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Set the OutpostOS wallpaper from a file picker or CLI path.
+# Usage:
+#   outpost-set-wallpaper              # opens a file chooser (GUI)
+#   outpost-set-wallpaper /path/img.png
+set -euo pipefail
+
+WALL_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
+mkdir -p "$WALL_DIR" "$HOME/.local/share/backgrounds/outpostos"
+
+pick_file() {
+  if command -v zenity >/dev/null 2>&1; then
+    zenity --file-selection \
+      --title="OutpostOS — choose a wallpaper" \
+      --file-filter="Images | *.png *.jpg *.jpeg *.webp *.bmp *.svg" \
+      --filename="$WALL_DIR/" || true
+  elif command -v yad >/dev/null 2>&1; then
+    yad --file --title="OutpostOS — choose a wallpaper" \
+      --filename="$WALL_DIR/" || true
+  else
+    echo "No GUI file picker found. Pass an image path:" >&2
+    echo "  outpost-set-wallpaper /path/to/image.png" >&2
+    exit 1
+  fi
+}
+
+SRC="${1:-}"
+if [[ -z "$SRC" ]]; then
+  SRC="$(pick_file)"
+fi
+[[ -n "$SRC" && -f "$SRC" ]] || { echo "No image selected."; exit 1; }
+
+DEST="$HOME/.local/share/backgrounds/outpostos/custom-wallpaper"
+ext="${SRC##*.}"
+ext="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
+case "$ext" in
+  png|jpg|jpeg|webp|bmp|svg) ;;
+  *) echo "Unsupported image type: .$ext" >&2; exit 1 ;;
+esac
+DEST="${DEST}.${ext}"
+cp -f "$SRC" "$DEST"
+# Keep a copy in the user's Wallpapers folder for browsing later.
+cp -f "$SRC" "$WALL_DIR/$(basename "$SRC")"
+
+# Apply on every XFCE monitor/workspace we can find.
+if command -v xfconf-query >/dev/null 2>&1; then
+  mapfile -t props < <(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)
+  if ((${#props[@]})); then
+    for p in "${props[@]}"; do
+      xfconf-query -c xfce4-desktop -p "$p" -n -t string -s "$DEST" 2>/dev/null \
+        || xfconf-query -c xfce4-desktop -p "$p" -s "$DEST"
+    done
+  else
+    # Fresh session defaults
+    xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image \
+      -n -t string -s "$DEST" 2>/dev/null || true
+    xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitorVirtual1/workspace0/last-image \
+      -n -t string -s "$DEST" 2>/dev/null || true
+  fi
+fi
+
+# Also try nitrogen / feh as fallbacks for minimal sessions.
+if command -v nitrogen >/dev/null 2>&1; then
+  nitrogen --set-zoom-fill --save "$DEST" 2>/dev/null || true
+elif command -v feh >/dev/null 2>&1; then
+  feh --bg-fill "$DEST" 2>/dev/null || true
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+  notify-send "OutpostOS" "Wallpaper updated."
+fi
+echo "Wallpaper set: $DEST"
