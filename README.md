@@ -10,7 +10,6 @@ wallpaper, custom wallpaper support — built the same way as
 - Lean XFCE desktop with a dark theme and a geometric Outpost wallpaper
 - Custom wallpapers: open **Set Wallpaper** or drop images into
   `~/Pictures/Wallpapers` and run `outpost-set-wallpaper`
-- Live user: `liam` / password `620121` (passwordless sudo)
 - Tuned for offline use: docs PDF reader, notes, office suite, maps (Marble),
   crypto volumes, backups, disk tools, password vault, codecs, NTFS/exFAT
 - NetworkManager when you do have connectivity (no cloud lock-in)
