@@ -7,7 +7,7 @@ wallpaper, custom wallpaper support — built the same way as
 
 ## What's in it
 
-- Lean XFCE desktop with a dark theme and a geometric Outpost wallpaper
+- Lean XFCE desktop with Materia-dark + a geometric Outpost wallpaper
 - Custom wallpapers: open **Set Wallpaper** or drop images into
   `~/Pictures/Wallpapers` and run `outpost-set-wallpaper`
 - Tuned for offline use: docs PDF reader, notes, office suite, maps (Marble),

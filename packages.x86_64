@@ -27,8 +27,8 @@ network-manager-applet
 pavucontrol
 zenity
 
-# Dark look
-arc-gtk-theme
+# Dark look (Arc moved to AUR; Materia is in official repos)
+materia-gtk-theme
 papirus-icon-theme
 ttf-roboto
 noto-fonts
